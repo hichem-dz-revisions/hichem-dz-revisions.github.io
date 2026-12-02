@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapitre 4 : Solutions Aqueuses | TDH</title>
+    <title>Chapitre 4 : Solutions Aqueuses | Révisions</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -26,6 +26,8 @@
             --math-bg: #f0f9ff;
             --math-border: #bae6fd;
             --math-text: #0369a1;
+            --warning-bg: #fef3c7;
+            --warning-text: #92400e;
         }
 
         [data-theme="dark"] {
@@ -48,6 +50,8 @@
             --math-bg: rgba(14, 165, 233, 0.1);
             --math-border: rgba(56, 189, 248, 0.3);
             --math-text: #7dd3fc;
+            --warning-bg: rgba(146, 64, 14, 0.2);
+            --warning-text: #fcd34d;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
@@ -108,6 +112,12 @@
         p, ul { line-height: 1.7; color: var(--muted); margin-bottom: 1rem; font-size: 1.05rem; }
         ul { margin-left: 1.5rem; }
         .highlight { color: var(--text); font-weight: 600; }
+        .warning-box {
+            background: var(--warning-bg); border-left: 4px solid var(--warning-text);
+            color: var(--warning-text); padding: 15px; border-radius: 8px; margin: 1rem 0;
+            font-size: 0.95rem; line-height: 1.6;
+        }
+        .warning-box strong { font-weight: 700; }
 
         .formula-box {
             background: var(--math-bg); border: 1px solid var(--math-border);
@@ -115,6 +125,7 @@
             font-family: 'Fira Code', monospace; font-size: 1.4rem; font-weight: 700;
             margin: 1.5rem 0; border-radius: 8px;
         }
+        .formula-box sub { font-size: 0.8em; }
 
         .btn {
             background: var(--primary); color: white; border: none;
@@ -182,29 +193,27 @@
     <header>
         <div>
             <h1>⚛️ Chapitre 4 : Solutions Aqueuses</h1>
-            <div class="subtitle">Fiche de révision et TDH</div>
+            <div class="subtitle">Cours complet & Entraînement</div>
         </div>
         <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙</button>
     </header>
 
     <div class="nav-tabs">
         <button class="tab-btn active" onclick="switchTab('cours')">📖 Le Cours</button>
-        <button class="tab-btn" onclick="switchTab('exos')">✍️ Exercices TDH</button>
+        <button class="tab-btn" onclick="switchTab('exos')">✍️ S'entraîner (100+ exos)</button>
     </div>
 
-    <!-- COURS -->
+    <!-- COURS COMPLET -->
     <div id="cours" class="container active">
         <div class="card">
-            <h2>L'Essentiel à retenir</h2>
-            
-            <h3>I. Vocabulaire de base</h3>
+            <h2>1. Vocabulaire de base</h2>
             <p>Une solution est un mélange <span class="highlight">homogène</span> obtenu en dissolvant un ou plusieurs <span class="highlight">solutés</span> dans un <span class="highlight">solvant</span>.</p>
             <ul>
                 <li>Si le solvant est l'eau, on dit que la solution est <span class="highlight">aqueuse</span>.</li>
-                <li>Le soluté est dispersé dans le solvant, il n'a pas disparu de la matière.</li>
+                <li>Le soluté est l'espèce qui est dissoute (ex: le sel).</li>
             </ul>
 
-            <h3>II. Concentration en masse (C<sub>m</sub>)</h3>
+            <h2>2. Concentration en masse (C<sub>m</sub>)</h2>
             <p>C'est la masse de soluté dissoute par litre de solution.</p>
             <div class="formula-box">C<sub>m</sub> = m / V</div>
             <ul>
@@ -212,15 +221,38 @@
                 <li><strong>V</strong> : volume de la solution en Litres (L)</li>
                 <li><strong>C<sub>m</sub></strong> : concentration en masse en g/L (ou g.L⁻¹)</li>
             </ul>
-            <p><em>⚠️ Attention : Il faut utiliser le volume final de solution, pas le volume d'eau ajouté.</em></p>
 
-            <h3>III. La Solubilité</h3>
-            <p>On ne peut dissoudre qu'une quantité limitée de soluté. La <span class="highlight">solubilité</span> est la concentration maximale qu'on peut dissoudre dans un solvant donné. Au-delà, la solution est dite <span class="highlight">saturée</span>.</p>
-
-            <h3>IV. Préparation par dissolution</h3>
-            <p>Pour préparer une solution de concentration C<sub>m</sub> et de volume V, on doit d'abord calculer la masse de soluté à peser :</p>
+            <h2>3. Préparation par dissolution</h2>
+            <p>On pèse une masse <strong>m</strong> de solide qu'on dissout dans un volume <strong>V</strong> de solvant. La masse à peser se calcule par :</p>
             <div class="formula-box">m = C<sub>m</sub> × V</div>
-            <p><strong>Protocole :</strong> Peser la masse m, la transférer dans une fiole jaugée avec un entonnoir, rincer, ajouter de l'eau aux 2/3, agiter, compléter jusqu'au trait de jauge, boucher et homogénéiser.</p>
+            <p><strong>Protocole :</strong> Peser, transférer dans une fiole jaugée avec un entonnoir, rincer, ajouter de l'eau aux 2/3, agiter, compléter au trait de jauge, homogénéiser.</p>
+
+            <h2>4. Préparation par dilution</h2>
+            <p>Diluer consiste à ajouter du solvant à une solution (appelée solution mère) pour en obtenir une moins concentrée (solution fille). <strong>La masse de soluté est conservée.</strong></p>
+            <div class="formula-box">C<sub>m,mère</sub> × V<sub>prélevé</sub> = C<sub>m,fille</sub> × V<sub>fille</sub></div>
+            <p>Pour trouver le volume à prélever avec une pipette jaugée :</p>
+            <div class="formula-box">V<sub>prélevé</sub> = (C<sub>m,fille</sub> × V<sub>fille</sub>) / C<sub>m,mère</sub></div>
+            
+            <h3>Le facteur de dilution (F)</h3>
+            <p>Il indique combien de fois on a dilué la solution. Il est sans unité et toujours supérieur à 1.</p>
+            <div class="formula-box">F = V<sub>fille</sub> / V<sub>prélevé</sub></div>
+            <p><em>Relation pratique :</em> C<sub>m,fille</sub> = C<sub>m,mère</sub> / F</p>
+
+            <h2>5. Dosage par étalonnage (Échelle de teintes)</h2>
+            <p>Permet d'estimer la concentration d'une solution colorée <span class="highlight">inconnue</span> en la comparant à des solutions <span class="highlight">étalons</span> de concentrations connues.</p>
+            <ul>
+                <li>Plus la concentration est élevée, plus la teinte est intense.</li>
+                <li>On compare des tubes identiques (même hauteur, même éclairage).</li>
+                <li>On obtient un <span class="highlight">encadrement</span> (ex: la concentration est entre 5 et 10 g/L), pas une valeur exacte.</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>⚠️ Erreurs fréquentes à éviter :</strong><br>
+                - Utiliser le volume d'eau ajouté au lieu du volume final de solution.<br>
+                - Confondre masse de solution et masse de soluté.<br>
+                - Oublier de rincer le matériel de transfert.<br>
+                - Croire qu'une dilution détruit le soluté (la masse est conservée !).
+            </div>
         </div>
     </div>
 
@@ -228,7 +260,7 @@
     <div id="exos" class="container">
         <div class="toolbar">
             <h2>Ton TDH personnalisé</h2>
-            <button class="btn btn-refresh" onclick="generateTDH()">🔄 Nouveau TDH</button>
+            <button class="btn btn-refresh" onclick="generateTDH()">🔄 Générer un nouveau TDH</button>
         </div>
         <div id="exercises-list"></div>
     </div>
@@ -269,49 +301,43 @@
             }
         }
 
-        // BANQUE DE QCM (Variables standardisées : question, ans, opts, explanation)
+        // BANQUE DE QCM (Structure robuste)
         const qcmBank = [
             {
-                question: "Lors de la préparation d'une solution par dissolution, quelle verrerie doit-on utiliser pour prélever le volume final avec précision ?",
-                ans: "Une fiole jaugée",
-                opts: ["Un bécher", "Une éprouvette graduée", "Une fiole jaugée", "Un erlenmeyer"],
-                explanation: "La fiole jaugée possède un trait de jauge qui permet de mesurer un volume avec une grande précision."
+                question: "Que signifie le mot 'homogène' pour une solution ?",
+                correct: "On ne distingue pas les constituants à l'œil nu",
+                opts: ["Le liquide est transparent", "On ne distingue pas les constituants à l'œil nu", "Le mélange est froid", "Il y a plusieurs phases visibles"],
+                exp: "Un mélange homogène est un mélange dans lequel on ne peut pas distinguer les différents constituants à l'œil nu."
             },
             {
-                question: "Quelle est la première étape de la préparation d'une solution par dissolution ?",
-                ans: "Peser la masse calculée de soluté",
-                opts: ["Verser l'eau dans la fiole", "Peser la masse calculée de soluté", "Agiter la solution", "Boucher la fiole"],
-                explanation: "Il faut d'abord calculer la masse (m = Cm x V) puis la peser avec une balance."
+                question: "Lors d'une dilution, quelle verrerie doit-on utiliser pour prélever le volume de solution mère avec précision ?",
+                correct: "Une pipette jaugée",
+                opts: ["Une éprouvette graduée", "Un bécher", "Une pipette jaugée", "Un erlenmeyer"],
+                exp: "La pipette jaugée (avec une propipette) permet de prélever un volume avec une très grande précision."
             },
             {
-                question: "Comment doit-on lire le niveau de liquide dans une fiole jaugée pour être précis ?",
-                ans: "En plaçant l'œil au niveau du bas du ménisque",
-                opts: ["En regardant d'en haut", "En plaçant l'œil au niveau du bas du ménisque", "En regardant d'en bas", "Peu importe la position"],
-                explanation: "Pour éviter les erreurs, l'œil doit être aligné avec le bas du ménisque (la courbure du liquide)."
+                question: "Que signifie le facteur de dilution F ?",
+                correct: "C'est le rapport entre le volume final et le volume prélevé (Vf/Vi)",
+                opts: ["C'est la masse de soluté ajoutée", "C'est le rapport entre le volume final et le volume prélevé (Vf/Vi)", "C'est la concentration finale", "C'est le volume d'eau ajouté"],
+                exp: "F = V_fille / V_prélevé. Il est toujours supérieur à 1."
             },
             {
-                question: "Dans une solution aqueuse d'eau salée, quel est le solvant ?",
-                ans: "L'eau",
-                opts: ["Le sel", "L'eau", "Le mélange", "Le soluté"],
-                explanation: "Une solution est aqueuse quand le solvant est l'eau."
+                question: "Lors d'une dilution, que devient la masse de soluté ?",
+                correct: "Elle reste constante (conservation de la masse)",
+                opts: ["Elle augmente", "Elle diminue", "Elle reste constante (conservation de la masse)", "Elle disparaît"],
+                exp: "On ajoute seulement du solvant. Le soluté est toujours là, sa masse n'a pas changé."
             },
             {
-                question: "Quelle est l'unité de la concentration en masse (C<sub>m</sub>) ?",
-                ans: "g/L",
-                opts: ["g", "L", "g/L", "mol/L"],
-                explanation: "La concentration en masse s'exprime en grammes par litre (g/L)."
+                question: "Lors d'un dosage par étalonnage (échelle de teintes), à quoi compare-t-on la solution inconnue ?",
+                correct: "À des solutions étalons de concentrations connues",
+                opts: ["À de l'eau pure", "À des solutions étalons de concentrations connues", "À la solution mère", "À un solvant organique"],
+                exp: "On compare la teinte de la solution inconnue à celles d'une gamme de solutions étalons."
             },
             {
-                question: "On ajoute du sucre dans un verre d'eau. Au bout d'un moment, le sucre ne se dissout plus et s'accumule au fond. Comment appelle-t-on cet état ?",
-                ans: "Une solution saturée",
-                opts: ["Une solution aqueuse", "Une solution saturée", "Un mélange hétérogène", "Une solution concentrée"],
-                explanation: "Lorsque la concentration atteint la solubilité maximale, la solution est saturée."
-            },
-            {
-                question: "Qu'est-ce que la solubilité d'un soluté ?",
-                ans: "La masse maximale de soluté qu'on peut dissoudre dans 1 L de solvant",
-                opts: ["La vitesse à laquelle le soluté se dissout", "La masse maximale de soluté qu'on peut dissoudre dans 1 L de solvant", "La température de fusion du soluté", "Le volume d'eau pour dissoudre 1g"],
-                explanation: "La solubilité est la concentration maximale. Au-delà, la solution est saturée."
+                question: "Quelle est l'unité de la concentration en masse ?",
+                correct: "g/L",
+                opts: ["mol/L", "g/L", "L/g", "g"],
+                exp: "La concentration en masse s'exprime en grammes par litre (g.L⁻¹)."
             }
         ];
 
@@ -333,67 +359,89 @@
             return array;
         }
 
-        // GÉNÉRATEUR DE TDH
+        // GÉNÉRATEUR DE TDH (Banque infinie)
         function generateTDH() {
             const container = document.getElementById('exercises-list');
             container.innerHTML = ""; 
             exercisesData = []; 
 
-            // Générateurs de calculs (Utilisation de <sub> pour m et Cm pour éviter la confusion)
+            // Générateurs de calculs
             let calcGenerators = [
-                // Calcul 1 : Trouver Cm
+                // Type 1 : Dissolution - Calculer Cm
                 () => {
-                    let V_ml = [50, 100, 150, 200, 250, 500][Math.floor(Math.random()*6)];
+                    let V_ml = [50, 100, 200, 250, 500][Math.floor(Math.random()*5)];
                     let V_L = V_ml / 1000;
-                    let m = rand(1, 25, 1);
+                    let m = rand(1, 20, 1);
                     let ans = parseFloat((m / V_L).toFixed(2));
                     return {
-                        title: "Calcul de concentration", unitDisplay: "g/L", correctAns: ans,
-                        question: `On dissout une masse <strong>m = ${m} g</strong> de soluté dans de l'eau pour obtenir un volume final de solution <strong>V = ${V_ml} mL</strong>.<br>Quelle est la concentration en masse <strong>C<sub>m</sub></strong> de cette solution ?`,
-                        explanation: `Méthode : C_m = m / V.\n⚠️ Conversion : V = ${V_ml} mL = ${V_L} L.\nCalcul : C_m = ${m} / ${V_L} = ${ans} g/L.`
+                        title: "Dissolution : Calcul de concentration", unit: "g/L", ans: ans,
+                        q: `On dissout une masse <strong>m = ${m} g</strong> de soluté dans de l'eau pour obtenir un volume final de <strong>V = ${V_ml} mL</strong>.<br>Quelle est la concentration en masse <strong>C<sub>m</sub></strong> ?`,
+                        exp: `Formule : C_m = m / V.\n⚠️ Conversion : V = ${V_ml} mL = ${V_L} L.\nCalcul : C_m = ${m} / ${V_L} = ${ans} g/L.`
                     };
                 },
-                // Calcul 2 : Trouver la masse m
+                // Type 2 : Dissolution - Calculer m
                 () => {
-                    let Cm = [5, 10, 15, 20, 25, 40, 50][Math.floor(Math.random()*7)];
-                    let V_ml = [50, 100, 250, 500][Math.floor(Math.random()*4)];
+                    let Cm = [10, 20, 25, 50, 100][Math.floor(Math.random()*5)];
+                    let V_ml = [100, 200, 500][Math.floor(Math.random()*3)];
                     let V_L = V_ml / 1000;
                     let ans = parseFloat((Cm * V_L).toFixed(2));
                     return {
-                        title: "Préparation par dissolution", unitDisplay: "g", correctAns: ans,
-                        question: `On souhaite préparer <strong>${V_ml} mL</strong> d'une solution de concentration <strong>C<sub>m</sub> = ${Cm} g/L</strong>.<br>Quelle masse <strong>m</strong> (en g) de soluté faut-il peser ?`,
-                        explanation: `Méthode : m = C_m × V.\n⚠️ Conversion : V = ${V_ml} mL = ${V_L} L.\nCalcul : m = ${Cm} × ${V_L} = ${ans} g.`
+                        title: "Dissolution : Calcul de masse", unit: "g", ans: ans,
+                        q: `On souhaite préparer <strong>${V_ml} mL</strong> d'une solution de concentration <strong>C<sub>m</sub> = ${Cm} g/L</strong>.<br>Quelle masse <strong>m</strong> de soluté faut-il peser ?`,
+                        exp: `Formule : m = C_m × V.\n⚠️ Conversion : V = ${V_ml} mL = ${V_L} L.\nCalcul : m = ${Cm} × ${V_L} = ${ans} g.`
                     };
                 },
-                // Calcul 3 : Trouver le Volume
+                // Type 3 : Dilution - Calculer Volume à prélever
                 () => {
-                    let m = rand(2, 20, 1);
-                    let Cm = [10, 20, 25, 50][Math.floor(Math.random()*4)];
-                    let V_L = m / Cm;
-                    let V_ml = parseFloat((V_L * 1000).toFixed(0));
+                    let Cm_mere = [40, 50, 100, 200][Math.floor(Math.random()*4)];
+                    let Cm_fille = [5, 10, 20, 25][Math.floor(Math.random()*4)];
+                    let V_fille_ml = [50, 100, 250][Math.floor(Math.random()*3)];
+                    
+                    // Sécurité pour que Cm_fille < Cm_mere
+                    if (Cm_fille >= Cm_mere) Cm_fille = Cm_mere / 2;
+                    
+                    let V_prel_ml = (Cm_fille * V_fille_ml) / Cm_mere;
+                    let ans = parseFloat(V_prel_ml.toFixed(1));
+
                     return {
-                        title: "Calcul de Volume", unitDisplay: "mL", correctAns: V_ml,
-                        question: `On a pesé une masse <strong>m = ${m} g</strong> de soluté. On veut préparer une solution de concentration <strong>C<sub>m</sub> = ${Cm} g/L</strong>.<br>Quel volume V de solution (en mL) doit-on préparer ?`,
-                        explanation: `Méthode : V = m / C_m.\nCalcul en Litres : V = ${m} / ${Cm} = ${V_L} L.\n⚠️ On demande des mL : ${V_L} L × 1000 = ${V_ml} mL.`
+                        title: "Dilution : Volume à prélever", unit: "mL", ans: ans,
+                        q: `On dispose d'une solution mère de concentration <strong>C<sub>m,mère</sub> = ${Cm_mere} g/L</strong>.<br>On veut préparer <strong>V<sub>fille</sub> = ${V_fille_ml} mL</strong> d'une solution fille à <strong>C<sub>m,fille</sub> = ${Cm_fille} g/L</strong>.<br>Quel volume de solution mère doit-on prélever ?`,
+                        exp: `Formule : C_m,mère × V_prélevé = C_m,fille × V_fille.\nDonc : V_prélevé = (C_m,fille × V_fille) / C_m,mère.\nCalcul : V_prélevé = (${Cm_fille} × ${V_fille_ml}) / ${Cm_mere} = ${ans} mL.`
+                    };
+                },
+                // Type 4 : Dilution - Calculer Facteur de dilution F
+                () => {
+                    let V_prel = [5, 10, 20][Math.floor(Math.random()*3)];
+                    let V_fille = [50, 100, 200][Math.floor(Math.random()*3)];
+                    let ans = V_fille / V_prel;
+                    return {
+                        title: "Dilution : Facteur F", unit: "(sans unité)", ans: ans,
+                        q: `On prélève <strong>V<sub>prélevé</sub> = ${V_prel} mL</strong> de solution mère que l'on complète à <strong>V<sub>fille</sub> = ${V_fille} mL</strong>.<br>Quel est le facteur de dilution F ?`,
+                        exp: `Formule : F = V_fille / V_prélevé.\nCalcul : F = ${V_fille} / ${V_prel} = ${ans}.`
+                    };
+                },
+                // Type 5 : Dilution - Calculer Concentration fille
+                () => {
+                    let Cm_mere = [20, 40, 100][Math.floor(Math.random()*3)];
+                    let F = [2, 4, 5, 10][Math.floor(Math.random()*4)];
+                    let ans = Cm_mere / F;
+                    return {
+                        title: "Dilution : Concentration finale", unit: "g/L", ans: ans,
+                        q: `Une solution mère a une concentration <strong>C<sub>m,mère</sub> = ${Cm_mere} g/L</strong>.<br>On réalise une dilution avec un facteur de dilution <strong>F = ${F}</strong>.<br>Quelle est la concentration de la solution fille ?`,
+                        exp: `Formule : C_m,fille = C_m,mère / F.\nCalcul : C_m,fille = ${Cm_mere} / ${F} = ${ans} g/L.`
                     };
                 }
             ];
 
-            // On sélectionne 3 calculs et 2 QCM
+            // On tire au sort 3 calculs et 2 QCM
             let selectedCalcs = shuffle([...calcGenerators]).slice(0, 3);
             let selectedQcms = shuffle([...qcmBank]).slice(0, 2);
 
-            // Standardisation des objets QCM pour correspondre au reste du code
             let qcmObjects = selectedQcms.map(q => ({
-                title: "Question de cours",
-                question: q.question,
-                opts: q.opts,
-                correctAns: q.ans,
-                explanation: q.explanation,
-                isQcm: true
+                isQcm: true, title: "Question de cours",
+                q: q.question, opts: q.opts, ans: q.correct, exp: q.exp
             }));
 
-            // On mélange le tout
             let finalQuestions = shuffle([
                 ...selectedCalcs.map(fn => fn()),
                 ...qcmObjects
@@ -407,14 +455,14 @@
                 let html = `
                 <div class="card exercise-card" id="${cardId}">
                     <div class="exo-title">Question ${i+1} : ${exo.title}</div>
-                    <div class="question-text">${exo.question}</div>
+                    <div class="question-text">${exo.q}</div>
                 `;
 
                 if(exo.isQcm) {
                     html += `<div class="qcm-options" id="qcm-${cardId}">`;
                     let shuffledOpts = shuffle(exo.opts);
-                    // On passe l'index de l'option (optIndex) pour éviter les bugs d'apostrophes
                     shuffledOpts.forEach((opt, optIndex) => {
+                        // On utilise l'index pour éviter les bugs d'apostrophes
                         html += `<button class="qcm-btn" onclick="checkQcm(${i}, ${optIndex}, this)">${opt}</button>`;
                     });
                     html += `</div>`;
@@ -422,7 +470,7 @@
                     html += `
                     <div class="answer-zone">
                         <input type="number" id="input-${cardId}" step="any" placeholder="...">
-                        <span class="unit">${exo.unitDisplay}</span>
+                        <span class="unit">${exo.unit}</span>
                         <button class="btn" onclick="checkInput(${i}, 'input-${cardId}')">Vérifier</button>
                     </div>
                     `;
@@ -433,29 +481,30 @@
             });
         }
 
+        // VÉRIFICATION QCM
         function checkQcm(index, optIndex, btnElement) {
             let exo = exercisesData[index];
             let fb = document.getElementById(`feedback-${exo.id}`);
             let allBtns = document.getElementById(`qcm-${exo.id}`).querySelectorAll('.qcm-btn');
             
             allBtns.forEach(b => b.disabled = true);
-
             let selectedText = btnElement.textContent;
 
-            if (selectedText === exo.correctAns) {
+            if (selectedText === exo.ans) {
                 btnElement.classList.add('correct');
-                fb.innerHTML = `✅ <strong>Bonne réponse !</strong><div class="math-detail">${exo.explanation}</div>`;
+                fb.innerHTML = `✅ <strong>Bonne réponse !</strong><div class="math-detail">${exo.exp}</div>`;
                 fb.className = "feedback success show";
             } else {
                 btnElement.classList.add('incorrect');
                 allBtns.forEach(b => {
-                    if(b.textContent === exo.correctAns) b.classList.add('correct');
+                    if(b.textContent === exo.ans) b.classList.add('correct');
                 });
-                fb.innerHTML = `❌ <strong>Raté.</strong> La bonne réponse était : ${exo.correctAns}.<div class="math-detail">${exo.explanation}</div>`;
+                fb.innerHTML = `❌ <strong>Raté.</strong> La bonne réponse était : ${exo.ans}.<div class="math-detail">${exo.exp}</div>`;
                 fb.className = "feedback error show";
             }
         }
 
+        // VÉRIFICATION CALCUL
         function checkInput(index, inputId) {
             let exo = exercisesData[index];
             let input = document.getElementById(inputId);
@@ -468,22 +517,21 @@
                 return; 
             }
             
-            let tol = 0.1; 
+            // Tolérance pour les arrondis
+            let tol = 0.15; 
 
-            if (Math.abs(val - exo.correctAns) <= tol) {
-                fb.innerHTML = `✅ <strong>Parfait !</strong><div class="math-detail">${exo.explanation}</div>`;
+            if (Math.abs(val - exo.ans) <= tol) {
+                fb.innerHTML = `✅ <strong>Parfait !</strong><div class="math-detail">${exo.exp}</div>`;
                 fb.className = "feedback success show";
                 input.disabled = true;
             } else {
                 let erreurClassique = "";
-                if (exo.unitDisplay === "g/L" && val >= exo.correctAns * 50) {
-                    erreurClassique = `\n\n💡 Indice : Il y a de fortes chances que tu aies oublié de convertir les millilitres (mL) en Litres (L) ! (Divise par 1000)`;
+                // Détection d'erreurs courantes (ex: oubli de conversion)
+                if (exo.unit === "g/L" && val >= exo.ans * 50) {
+                    erreurClassique = `\n\n💡 Indice : As-tu bien converti les millilitres (mL) en Litres (L) ? (Divise par 1000)`;
                 }
-                if (exo.unitDisplay === "mL" && val < exo.correctAns / 50) {
-                    erreurClassique = `\n\n💡 Indice : Tu as trouvé le volume en Litres, mais on te demande des millilitres (mL) ! (Multiplie par 1000)`;
-                }
-
-                fb.innerHTML = `❌ <strong>Raté.</strong> Ta réponse : ${val} ${exo.unitDisplay}. La bonne était <strong>${exo.correctAns} ${exo.unitDisplay}</strong>.<div class="math-detail">${exo.explanation}${erreurClassique}</div>`;
+                
+                fb.innerHTML = `❌ <strong>Raté.</strong> Ta réponse : ${val} ${exo.unit}. La bonne était <strong>${exo.ans} ${exo.unit}</strong>.<div class="math-detail">${exo.exp}${erreurClassique}</div>`;
                 fb.className = "feedback error show";
             }
         }
